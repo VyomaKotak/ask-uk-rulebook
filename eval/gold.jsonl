@@ -1,0 +1,15 @@
+{"id": "g01", "question": "What rights do I have over my personal data?", "expected": "answerable", "keywords": ["data portability", "object", "rights"]}
+{"id": "g02", "question": "What laws govern data protection in the UK?", "expected": "answerable", "keywords": ["UK GDPR", "Data Protection Act 2018"]}
+{"id": "g03", "question": "What personal data can my employer keep about me?", "expected": "answerable", "keywords": ["employer", "personal"]}
+{"id": "g04", "question": "What is the Data Protection Act 2018?", "expected": "answerable", "keywords": ["Data Protection Act"]}
+{"id": "g05", "question": "What are the data protection principles organisations must follow?", "expected": "answerable", "keywords": ["principles", "necessary"]}
+{"id": "g06", "question": "Is there stronger protection for sensitive personal information?", "expected": "answerable", "keywords": ["sensitive"]}
+{"id": "g07", "question": "What is the right to data portability?", "expected": "answerable", "keywords": ["portability", "reuse"]}
+{"id": "g08", "question": "Can I object to how my data is processed?", "expected": "answerable", "keywords": ["object"]}
+{"id": "g09", "question": "How must organisations keep my personal data secure?", "expected": "answerable", "keywords": ["security", "unauthorised"]}
+{"id": "g10", "question": "Who regulates data protection in the UK?", "expected": "answerable", "keywords": ["Information Commissioner"]}
+{"id": "g11", "question": "What is the capital of France?", "expected": "not_covered", "keywords": []}
+{"id": "g12", "question": "How do I file my self assessment tax return?", "expected": "not_covered", "keywords": []}
+{"id": "g13", "question": "What are the penalties for a data breach in dollars?", "expected": "not_covered", "keywords": []}
+{"id": "g14", "question": "What is the minimum wage in the UK?", "expected": "not_covered", "keywords": []}
+{"id": "g15", "question": "How do I apply for a UK passport?", "expected": "not_covered", "keywords": []}

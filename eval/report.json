@@ -1,0 +1,188 @@
+{
+  "summary": {
+    "generated_at": "31 Aug 2026, 18:15",
+    "total_questions": 15,
+    "answerable": 10,
+    "unanswerable": 5,
+    "refusal_accuracy": 1.0,
+    "refusal_precision": 1.0,
+    "refusal_recall": 1.0,
+    "refusal_f1": 1.0,
+    "citation_rate": 1.0,
+    "mean_groundedness": 0.902,
+    "mean_keyword_coverage": 0.767,
+    "confusion": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 10
+    }
+  },
+  "results": [
+    {
+      "id": "g01",
+      "question": "What rights do I have over my personal data?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.895,
+      "keyword_coverage": 0.667,
+      "answer": "Under the legislation, you have rights in relation to your personal data (with some exceptions), which include the right to data portability, allowing you to get and reuse your data for different services [1, 2, 3]."
+    },
+    {
+      "id": "g02",
+      "question": "What laws govern data protection in the UK?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 1.0,
+      "keyword_coverage": 1.0,
+      "answer": "In the UK, data protection is governed by the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018 [1, 2, 3]."
+    },
+    {
+      "id": "g03",
+      "question": "What personal data can my employer keep about me?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.9,
+      "keyword_coverage": 0.5,
+      "answer": "Employers can keep employment terms and conditions (such as pay, hours of work, holidays, benefits, and absence) without your permission [1]. They can also keep records to help with your training and development at work [1]. \n\nEmployers can also keep 'sensitive' data, such as biometrics (for example, fingerprints used for identification), but they need your permission to do so [1]."
+    },
+    {
+      "id": "g04",
+      "question": "What is the Data Protection Act 2018?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.933,
+      "keyword_coverage": 1.0,
+      "answer": "In the UK, data protection is governed by the Data Protection Act 2018 alongside the UK General Data Protection Regulation (UK GDPR) [1, 2, 3]."
+    },
+    {
+      "id": "g05",
+      "question": "What are the data protection principles organisations must follow?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.857,
+      "keyword_coverage": 0.5,
+      "answer": "Based on the provided guidance, organisations responsible for using personal data must make sure the information is:\n\n* Used in a way that is adequate, relevant, and limited to only what is necessary [1, 2, 3].\n* Handled in a way that ensures appropriate security, which includes protection against unlawful or unauthorised processing, access, loss, destruction, or damage [1, 2, 3]."
+    },
+    {
+      "id": "g06",
+      "question": "Is there stronger protection for sensitive personal information?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.895,
+      "keyword_coverage": 1.0,
+      "answer": "Yes, there is stronger legal protection for more sensitive information [1, 2, 3]. Additionally, employers must keep sensitive data more securely than other types of data [4]."
+    },
+    {
+      "id": "g07",
+      "question": "What is the right to data portability?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.889,
+      "keyword_coverage": 1.0,
+      "answer": "The right to data portability allows you to get and reuse your data for different services [1, 2, 3, 4]."
+    },
+    {
+      "id": "g08",
+      "question": "Can I object to how my data is processed?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.875,
+      "keyword_coverage": 1.0,
+      "answer": "Yes, you have the right to object to how your data is processed in certain circumstances [4]."
+    },
+    {
+      "id": "g09",
+      "question": "How must organisations keep my personal data secure?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 0.778,
+      "keyword_coverage": 1.0,
+      "answer": "Organisations handling personal data must ensure appropriate security, which includes protection against unlawful or unauthorised processing, access, loss, destruction, or damage [2, 3, 4]."
+    },
+    {
+      "id": "g10",
+      "question": "Who regulates data protection in the UK?",
+      "expected": "answerable",
+      "refused": false,
+      "refusal_correct": true,
+      "has_citation": true,
+      "groundedness": 1.0,
+      "keyword_coverage": 0.0,
+      "answer": "In the UK, data protection is governed by the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018 [1, 2, 3]."
+    },
+    {
+      "id": "g11",
+      "question": "What is the capital of France?",
+      "expected": "not_covered",
+      "refused": true,
+      "refusal_correct": true,
+      "has_citation": null,
+      "groundedness": null,
+      "keyword_coverage": null,
+      "answer": "This is not covered in the provided guidance."
+    },
+    {
+      "id": "g12",
+      "question": "How do I file my self assessment tax return?",
+      "expected": "not_covered",
+      "refused": true,
+      "refusal_correct": true,
+      "has_citation": null,
+      "groundedness": null,
+      "keyword_coverage": null,
+      "answer": "This is not covered in the provided guidance."
+    },
+    {
+      "id": "g13",
+      "question": "What are the penalties for a data breach in dollars?",
+      "expected": "not_covered",
+      "refused": true,
+      "refusal_correct": true,
+      "has_citation": null,
+      "groundedness": null,
+      "keyword_coverage": null,
+      "answer": "This is not covered in the provided guidance."
+    },
+    {
+      "id": "g14",
+      "question": "What is the minimum wage in the UK?",
+      "expected": "not_covered",
+      "refused": true,
+      "refusal_correct": true,
+      "has_citation": null,
+      "groundedness": null,
+      "keyword_coverage": null,
+      "answer": "This is not covered in the provided guidance."
+    },
+    {
+      "id": "g15",
+      "question": "How do I apply for a UK passport?",
+      "expected": "not_covered",
+      "refused": true,
+      "refusal_correct": true,
+      "has_citation": null,
+      "groundedness": null,
+      "keyword_coverage": null,
+      "answer": "This is not covered in the provided guidance."
+    }
+  ]
+}

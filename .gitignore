@@ -1,0 +1,19 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# data and generated artifacts (rebuildable)
+data/raw/
+data/processed/
+data/chroma/
+
+# local scratch
+search_test.py
+
+# os
+.DS_Store
+Thumbs.db

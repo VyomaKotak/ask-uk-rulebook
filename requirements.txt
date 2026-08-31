@@ -1,0 +1,14 @@
+llama-index-core
+llama-index-embeddings-huggingface
+llama-index-llms-anthropic
+chromadb
+llama-index-vector-stores-chroma
+sentence-transformers
+anthropic
+fastapi
+uvicorn
+streamlit
+requests
+beautifulsoup4
+python-dotenv
+pytest

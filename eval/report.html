@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the UK Rulebook - Evaluation report</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #171a23; --line: #262b38;
+    --text: #e7eaf0; --muted: #9aa3b5; --accent: #6c7bff;
+    --pass: #37d67a; --fail: #ff5c73;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); margin: 0 0 32px; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px;
+  }
+  .metric { font-size: 34px; font-weight: 700; color: var(--accent); letter-spacing: -1px; }
+  .label { font-size: 13px; font-weight: 600; margin-top: 6px; }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  h2 { font-size: 16px; margin: 36px 0 12px; }
+  .conf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; }
+  .conf div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; text-align: center; }
+  .conf b { display: block; font-size: 22px; }
+  .conf span { font-size: 11px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+  td.q { max-width: 320px; }
+  td.num { text-align: center; color: var(--muted); }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge.pass { background: rgba(55,214,122,0.15); color: var(--pass); }
+  .badge.fail { background: rgba(255,92,115,0.15); color: var(--fail); }
+  .footnote { color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ask the UK Rulebook &mdash; Evaluation report</h1>
+  <p class="sub">Real evaluation of the RAG pipeline over a curated gold set &middot; generated 31 Aug 2026, 18:15
+     &middot; 15 questions (10 answerable, 5 unanswerable)</p>
+
+  <div class="cards">
+        <div class="card">
+          <div class="metric">1.00</div>
+          <div class="label">Refusal F1</div>
+          <div class="note">correctly declines when the answer is absent</div>
+        </div>
+        <div class="card">
+          <div class="metric">100%</div>
+          <div class="label">Citation rate</div>
+          <div class="note">answers that cite their sources</div>
+        </div>
+        <div class="card">
+          <div class="metric">0.90</div>
+          <div class="label">Groundedness</div>
+          <div class="note">answer wording backed by retrieved text</div>
+        </div>
+        <div class="card">
+          <div class="metric">77%</div>
+          <div class="label">Keyword cover</div>
+          <div class="note">expected facts present in answers</div>
+        </div></div>
+
+  <h2>Refusal decision &mdash; can it tell what it doesn't know?</h2>
+  <p class="sub" style="margin-bottom:14px">Positive class = correctly refusing an unanswerable question.
+     Precision 100% &middot; Recall 100% &middot; F1 1.00</p>
+  <div class="conf">
+    <div><b style="color:var(--pass)">5</b><span>correctly refused</span></div>
+    <div><b style="color:var(--pass)">10</b><span>correctly answered</span></div>
+    <div><b style="color:var(--fail)">0</b><span>missed refusal (risk)</span></div>
+    <div><b>0</b><span>over-cautious</span></div>
+  </div>
+
+  <h2>Per-question results</h2>
+  <table>
+    <thead><tr>
+      <th>Question</th><th>Expected</th><th>Acted</th><th>Refusal</th>
+      <th>Ground</th><th>Cited</th><th>Keywords</th>
+    </tr></thead>
+    <tbody>
+        <tr class="pass">
+          <td class="q">What rights do I have over my personal data?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.90</td>
+          <td class="num">yes</td>
+          <td class="num">67%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What laws govern data protection in the UK?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">1.00</td>
+          <td class="num">yes</td>
+          <td class="num">100%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What personal data can my employer keep about me?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.90</td>
+          <td class="num">yes</td>
+          <td class="num">50%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What is the Data Protection Act 2018?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.93</td>
+          <td class="num">yes</td>
+          <td class="num">100%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What are the data protection principles organisations must follow?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.86</td>
+          <td class="num">yes</td>
+          <td class="num">50%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">Is there stronger protection for sensitive personal information?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.90</td>
+          <td class="num">yes</td>
+          <td class="num">100%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What is the right to data portability?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.89</td>
+          <td class="num">yes</td>
+          <td class="num">100%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">Can I object to how my data is processed?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.88</td>
+          <td class="num">yes</td>
+          <td class="num">100%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">How must organisations keep my personal data secure?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">0.78</td>
+          <td class="num">yes</td>
+          <td class="num">100%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">Who regulates data protection in the UK?</td>
+          <td>answerable</td>
+          <td>answered</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">1.00</td>
+          <td class="num">yes</td>
+          <td class="num">0%</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What is the capital of France?</td>
+          <td>not covered</td>
+          <td>refused</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">How do I file my self assessment tax return?</td>
+          <td>not covered</td>
+          <td>refused</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What are the penalties for a data breach in dollars?</td>
+          <td>not covered</td>
+          <td>refused</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">What is the minimum wage in the UK?</td>
+          <td>not covered</td>
+          <td>refused</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+        </tr>
+        <tr class="pass">
+          <td class="q">How do I apply for a UK passport?</td>
+          <td>not covered</td>
+          <td>refused</td>
+          <td><span class="badge pass">correct</span></td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+          <td class="num">-</td>
+        </tr></tbody>
+  </table>
+
+  <p class="footnote">Groundedness is a lexical-overlap proxy for whether the answer is supported by retrieved text,
+     not a semantic entailment score &mdash; labelled honestly as an approximation.
+     Corpus: a bounded public slice of GOV.UK data-protection guidance.</p>
+</div>
+</body>
+</html>
