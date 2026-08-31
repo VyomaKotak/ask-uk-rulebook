@@ -86,43 +86,6 @@ as a precision/recall problem, because a system that never refuses scores well o
 naive accuracy while being unsafe.
 
 ---
-
-## Run it
-
-```bash
-# 1. set up
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-
-# 2. add your free Gemini API key to a .env file
-#    GOOGLE_API_KEY=your_key_here
-
-# 3. build the corpus and index
-python src/ingest.py
-python src/index.py
-
-# 4. try a question directly
-python src/rag.py
-
-# 5. run the evaluation (produces eval/report.html)
-python -m src.evaluate
-
-# 6. run the demo (two terminals)
-uvicorn app.api:app --reload    # terminal 1: API
-streamlit run app/ui.py         # terminal 2: UI at localhost:8501
-```
-
----
-
-## Tests
-
-```bash
-pytest -q
-```
-
----
-
 ## Limitations & ethics
 
 - **Decision-support only, not legal advice.** This tool helps find and read
