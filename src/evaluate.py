@@ -25,8 +25,6 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from src.rag import answer_question
-
 GOLD_FILE = Path("eval/gold.jsonl")
 JSON_OUT = Path("eval/report.json")
 HTML_OUT = Path("eval/report.html")
@@ -75,6 +73,10 @@ def groundedness_score(answer, sources):
 
 
 def evaluate_one(item):
+    # Imported here so the scoring helpers can be tested without loading the
+    # embedding model, the vector store or the Gemini client.
+    from src.rag import answer_question
+
     output = answer_question(item["question"])
     answer = output["answer"]
     sources = output["sources"]
